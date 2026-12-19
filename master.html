@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Master paneli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav><b>Master paneli</b><a href="master.html">Chiqish</a></nav>
+
+  <section id="login" class="tint">
+    <h2>Kirish</h2>
+    <form id="form">
+      <select id="who"></select>
+      <input id="pin" type="password" placeholder="PIN kod" required>
+      <button>Kirish</button>
+    </form>
+  </section>
+
+  <section id="panel" hidden>
+    <h2 id="hello"></h2>
+    <div class="table" id="list"></div>
+  </section>
+
+  <script src="app.js"></script>
+  <script>
+    let me;
+
+    function render() {
+      if (me) {
+        $('list').innerHTML = table(db.bookings.filter(b => b.mid === me.id));
+      } else {
+        $('who').innerHTML = db.masters.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('');
+      }
+    }
+
+    $('form').onsubmit = e => {
+      e.preventDefault();
+      const m = db.masters.find(x => x.id == $('who').value);
+      if (!m || m.pin !== $('pin').value) return alert('PIN noto‘g‘ri');
+      me = m;
+      $('login').hidden = true;
+      $('panel').hidden = false;
+      $('hello').textContent = `Salom, ${m.name}`;
+      render();
+    };
+
+    render();
+  </script>
+</body>
+
+</html>

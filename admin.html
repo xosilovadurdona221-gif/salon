@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin paneli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav><b>Admin paneli</b><a href="admin.html">Chiqish</a></nav>
+
+  <section id="login" class="tint">
+    <h2>Kirish</h2>
+    <form id="form">
+      <input id="pass" type="password" placeholder="Parol" required>
+      <button>Kirish</button>
+    </form>
+  </section>
+
+  <main id="panel" hidden>
+    <section><div class="grid stats" id="stats"></div></section>
+
+    <section class="tint">
+      <h2>Bronlar</h2>
+      <div class="filters" id="statusFilters"></div>
+      <div class="table" id="list"></div>
+    </section>
+
+    <section>
+      <h2>Xizmatlar</h2>
+      <div class="rows" id="services"></div>
+      <h3 class="subtitle">Yangi xizmat qo‘shish</h3>
+      <form id="addS">
+        <input id="sName" placeholder="Xizmat nomi" required>
+        <input id="sCat" placeholder="Bo‘lim (Soch, Tirnoq...)" required>
+        <input id="sPrice" type="number" min="0" placeholder="Narxi" required>
+        <input id="sMin" type="number" min="15" max="600" placeholder="Davomiyligi (daqiqa)" required>
+        <button>Xizmat qo‘shish</button>
+      </form>
+    </section>
+
+    <section class="tint">
+      <h2>Ustalar</h2>
+      <div class="rows" id="masters"></div>
+      <h3 class="subtitle">Yangi usta qo‘shish</h3>
+      <form id="addM">
+        <input id="mName" placeholder="Ismi" required>
+        <input id="mJob" placeholder="Mutaxassisligi" required>
+        <input id="mCats" placeholder="Bo‘limlari: Soch, Yuz" required>
+        <input id="mPin" placeholder="PIN kod" required>
+        <button>Usta qo‘shish</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    let status = 'Hammasi';
+    const statuses = ['Hammasi', 'Yangi', 'Tasdiqlandi', 'Bajarildi', 'Bekor'];
+
+    function row(key, id, tag, name, extra) {
+      return `<div class="row">
+        <span class="tag">${esc(tag)}</span><span>${esc(name)}</span><span>${esc(extra)}</span>
+        <button class="small" onclick="del('${key}', ${id})">O‘chirish</button></div>`;
+    }
+
+    function render() {
+      const done = db.bookings.filter(b => b.status === 'Bajarildi');
+      const stats = [
+        ['Jami bronlar', db.bookings.length],
+        ['Bugun', db.bookings.filter(b => b.date === today() && b.status !== 'Bekor').length],
+        ['Yangi', db.bookings.filter(b => b.status === 'Yangi').length],
+        ['Tushum', money(done.reduce((sum, b) => sum + b.price, 0))]
+      ];
+      $('stats').innerHTML = stats.map(x => `<div class="card"><p>${x[0]}</p><h2>${x[1]}</h2></div>`).join('');
+
+      $('statusFilters').innerHTML = statuses
+        .map(s => `<button class="small ${s === status ? 'on' : ''}" data-s="${s}">${s}</button>`).join('');
+      $('list').innerHTML = table(db.bookings.filter(b => status === 'Hammasi' || b.status === status));
+
+      $('services').innerHTML = db.services.map(s => row('services', s.id, s.cat, s.name, money(s.price))).join('');
+      $('masters').innerHTML = db.masters.map(m => row('masters', m.id, m.name, m.job, 'PIN: ' + m.pin)).join('');
+    }
+
+    function del(key, id) {
+      if (!confirm('O‘chirilsinmi?')) return;
+      db[key] = db[key].filter(x => x.id !== id);
+      save();
+      render();
+    }
+
+    $('statusFilters').onclick = e => { if (e.target.dataset.s) { status = e.target.dataset.s; render(); } };
+
+    $('form').onsubmit = e => {
+      e.preventDefault();
+      if ($('pass').value !== 'admin123') return alert('Parol noto‘g‘ri');
+      $('login').hidden = true;
+      $('panel').hidden = false;
+      render();
+    };
+
+    $('addS').onsubmit = e => {
+      e.preventDefault();
+      db.services.push({ id: Date.now(), name: $('sName').value, cat: $('sCat').value.trim(), price: Number($('sPrice').value), min: Number($('sMin').value) });
+      save();
+      e.target.reset();
+      render();
+    };
+
+    $('addM').onsubmit = e => {
+      e.preventDefault();
+      db.masters.push({ id: Date.now(), name: $('mName').value, job: $('mJob').value, pin: $('mPin').value, cats: $('mCats').value.split(',').map(c => c.trim()) });
+      save();
+      e.target.reset();
+      render();
+    };
+  </script>
+</body>
+
+</html>

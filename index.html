@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gulnoz go‘zallik saloni — soch, tirnoq, yuz parvarishi va makiyaj</title>
+  <meta name="description" content="Gulnoz go‘zallik saloni: soch turmagi, manikyur, yuz parvarishi, makiyaj va massaj. Usta va vaqtni tanlab, onlayn bron qiling.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav>
+    <b>Gulnoz</b>
+    <div>
+      <a href="#xizmat">Xizmatlar</a>
+      <a href="#turmak">Turmaklar</a>
+      <a href="#usta">Ustalar</a>
+      <a href="#fikr">Fikrlar</a>
+      <a href="#aloqa">Aloqa</a>
+      <a class="nav-cta" href="#bron">Bron qilish</a>
+    </div>
+  </nav>
+
+  <!--
+    RASMLAR HAQIDA:
+    Hozir suratlar Unsplash’dan (bepul litsenziya) internet orqali yuklanadi.
+    O‘z salon suratlaringizni qo‘yish uchun "images" papkasiga joylab,
+    src="..." manzilini almashtiring, masalan: src="images/hero.jpg".
+    Surat yuklanmasa, o‘rnida atlas naqshi ko‘rinadi.
+  -->
+
+  <!-- ========== BOSH QISM ========== -->
+  <header class="hero">
+    <div>
+      <h1>Go‘zalligingiz <em>ishonchli qo‘llarda</em></h1>
+      <p>Soch, tirnoq, yuz parvarishi va makiyaj. O‘zingizga qulay usta va vaqtni tanlang — bo‘sh vaqtlar darhol ko‘rinadi.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#bron">Bron qilish</a>
+        <a class="link" href="#xizmat">Narxlarni ko‘rish</a>
+      </div>
+      <!-- Raqamlarni o‘zingizning haqiqiy ma’lumotlaringizga almashtiring -->
+      <div class="proof">
+        <div><b>4.9</b>mijozlar bahosi</div>
+        <div><b>1200+</b>mamnun mijoz</div>
+        <div><b>7 yil</b>tajriba</div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="arch">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80"
+          alt="To‘lqinli soch turmagi" onerror="this.remove()">
+      </div>
+      <div class="badge"><b>Har kuni</b>09:00 dan 20:00 gacha ochiqmiz</div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="track"></div></div>
+
+  <!-- ========== XIZMATLAR ========== -->
+  <section id="xizmat">
+    <div class="head">
+      <h2>Xizmatlar va narxlar</h2>
+      <p class="lead">Bo‘limni tanlang, keyin xizmat yonidagi «Tanlash» tugmasini bosing — bron formasi o‘zi to‘ldiriladi.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="services-wrap">
+      <div class="cat-photo" id="catPhoto"></div>
+      <ul class="menu" id="services"></ul>
+    </div>
+  </section>
+
+  <!-- ========== TURMAKLAR ========== -->
+  <section id="turmak" class="mint">
+    <div class="head">
+      <h2>Turmaklar va obrazlar</h2>
+      <p class="lead">Kundalik turmakdan kelin obraziga qadar. Yoqqan uslubni bron paytida ustaga ayting.</p>
+    </div>
+    <div class="gallery">
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=800&q=80" alt="Lavanda rangiga bo‘yalgan soch" loading="lazy" onerror="this.remove()"><figcaption>Soch bo‘yash</figcaption></figure>
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" alt="Jingalak soch" loading="lazy" onerror="this.remove()"><figcaption>Jingalak soch</figcaption></figure>
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" alt="Usta soch turmagi qilmoqda" loading="lazy" onerror="this.remove()"><figcaption>Soch turmagi</figcaption></figure>
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=80" alt="Makiyaj cho‘tkalari" loading="lazy" onerror="this.remove()"><figcaption>Makiyaj</figcaption></figure>
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" alt="Manikyur" loading="lazy" onerror="this.remove()"><figcaption>Manikyur</figcaption></figure>
+      <figure class="tile"><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" alt="Issiq toshlar bilan massaj" loading="lazy" onerror="this.remove()"><figcaption>Massaj</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ========== USTALAR ========== -->
+  <!-- Ustalar suratlari pastdagi masterPhotos ro‘yxatida. Yangi qo‘shilgan usta uchun: images/master{id}.jpg -->
+  <section id="usta">
+    <div class="head">
+      <h2>Ustalarimiz</h2>
+      <p class="lead">Har bir usta o‘z yo‘nalishida ishlaydi. Bron qilganda xizmatga mos ustalar ro‘yxati chiqadi.</p>
+    </div>
+    <div class="grid masters" id="masters"></div>
+  </section>
+
+  <!-- ========== BRON ========== -->
+  <section id="bron" class="tint">
+    <div class="book-wrap">
+      <aside>
+        <h2>Bron qilish</h2>
+        <p>Formani to‘ldiring — band vaqtlar ro‘yxatda chiqmaydi, shuning uchun tanlagan vaqtingiz siz uchun bo‘sh.</p>
+        <ol class="steps">
+          <li>Xizmatni tanlang</li>
+          <li>Ustani va kunni belgilang</li>
+          <li>Bo‘sh vaqtni tanlab, bron qiling</li>
+        </ol>
+
+        <div class="mine-box">
+          <h3>Mening bronlarim</h3>
+          <form id="find">
+            <input id="myPhone" type="tel" placeholder="Bron qilgan raqamingiz" required>
+            <button class="ghost">Ko‘rsatish</button>
+          </form>
+          <div class="grid" id="mine"></div>
+        </div>
+      </aside>
+
+      <div class="book-card">
+        <form id="book">
+          <label>Ismingiz<input id="name" placeholder="Masalan, Dilnoza" required></label>
+          <label>Telefon<input id="phone" type="tel" placeholder="+998 90 123 45 67" pattern="[+0-9 ]{9,}" required></label>
+          <label class="full">Xizmat<select id="service" required></select></label>
+          <label class="full">Usta<select id="master" required></select></label>
+          <label>Kun<input id="date" type="date" required></label>
+          <label>Vaqt<select id="time" required></select></label>
+          <button>Bron qilish</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FIKRLAR ========== -->
+  <section id="fikr">
+    <div class="reviews-wrap">
+      <div>
+        <h2>Mijozlar fikri</h2>
+        <p class="lead">Salonimizda bo‘lgan bo‘lsangiz, taassurotingizni yozib qoldiring.</p>
+        <form id="review">
+          <input id="rName" placeholder="Ismingiz" required>
+          <select id="stars" aria-label="Baho">
+            <option value="5">★★★★★ — a’lo</option>
+            <option value="4">★★★★ — yaxshi</option>
+            <option value="3">★★★ — o‘rtacha</option>
+            <option value="2">★★ — qoniqarsiz</option>
+            <option value="1">★ — yomon</option>
+          </select>
+          <textarea id="text" placeholder="Fikringiz" required></textarea>
+          <button>Fikr qoldirish</button>
+        </form>
+      </div>
+      <div class="grid" id="reviews"></div>
+    </div>
+  </section>
+
+  <!-- ========== ALOQA ========== -->
+  <section class="foot" id="aloqa">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">Gulnoz</div>
+        <p>Go‘zallik saloni: soch, tirnoq, yuz parvarishi, makiyaj va massaj.</p>
+      </div>
+      <div>
+        <h3>Aloqa</h3>
+        <!-- Manzil va telefonni o‘zingiznikiga almashtiring -->
+        <p>Manzil: (manzilingizni yozing)<br>Telefon: +998 93-316-05-15<br>Har kuni 09:00–20:00</p>
+      </div>
+      <div>
+        <h3>Sahifalar</h3>
+        <div class="foot-links">
+          <a href="#xizmat">Xizmatlar</a>
+          <a href="#bron">Bron qilish</a>
+          <a href="master.html">Ustalar uchun kirish</a>
+          <a href="admin.html">Admin paneli</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">© Gulnoz go‘zallik saloni</div>
+  </section>
+
+  <!-- Telefonda doim ko‘rinib turadigan bron tugmasi -->
+  <a class="btn float-cta" href="#bron">Bron qilish</a>
+
+  <script src="app.js"></script>
+  <script>
+    let cat = 'Hammasi';
+    const digits = s => s.replace(/\D/g, '');
+    const service = () => db.services.find(s => s.id == $('service').value);
+
+    /* Bo‘limlar suratlari (Unsplash). O‘zingiznikiga almashtirish mumkin: 'images/soch.jpg' */
+    const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=80`;
+    const photos = {
+      Hammasi: U('1521590832167-7bcbfaa6381f'),
+      Soch: U('1580618672591-eb180b1a973f'),
+      Tirnoq: U('1607779097040-26e80aa78e66'),
+      Yuz: U('1616394584738-fc6e612e71b9'),
+      Makiyaj: U('1487412947147-5cebf100ffc2'),
+      Massaj: U('1544161515-4ab6ce6db874')
+    };
+
+    /* Ustalar suratlari. O‘z suratingizni qo‘yish uchun manzilni almashtiring, masalan: 1: 'images/madina.jpg' */
+    const masterPhotos = {
+      1: U('1595476108010-b4d1f102b1b1'),
+      2: U('1487412947147-5cebf100ffc2'),
+      3: U('1570172619644-dfd03ed5d881')
+    };
+
+    function render() {
+      const cats = ['Hammasi', ...new Set(db.services.map(s => s.cat))];
+
+      $('filters').innerHTML = cats
+        .map(c => `<button class="small ${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+
+      $('catPhoto').innerHTML = `<img src="${photos[cat] || photos.Hammasi}" alt="${esc(cat)}" onerror="this.remove()"><span>${esc(cat === 'Hammasi' ? 'Barcha xizmatlar' : cat)}</span>`;
+
+      $('services').innerHTML = db.services
+        .filter(s => cat === 'Hammasi' || s.cat === cat)
+        .map(s => `<li class="item">
+          <div><h3>${esc(s.name)}</h3><p>${esc(s.cat)}, ${s.min} daqiqa</p></div>
+          <span class="price">${money(s.price)}</span>
+          <button onclick="pick(${s.id})">Tanlash</button></li>`).join('');
+
+      $('masters').innerHTML = db.masters
+        .map(m => `<div class="card master">
+          <div class="avatar"><span>${esc(m.name.charAt(0))}</span><img src="${masterPhotos[m.id] || `images/master${m.id}.jpg`}" alt="${esc(m.name)}" onerror="this.remove()"></div>
+          <h3>${esc(m.name)}</h3><p>${esc(m.job)}</p></div>`).join('');
+
+      const old = $('service').value;
+      $('service').innerHTML = '<option value="">Xizmatni tanlang</option>' +
+        db.services.map(s => `<option value="${s.id}">${esc(s.name)} — ${money(s.price)}</option>`).join('');
+      $('service').value = old;
+
+      $('reviews').innerHTML = db.reviews
+        .map(r => `<div class="card quote"><h3>${'★'.repeat(r.stars)}</h3><p>${esc(r.text)}</p><b>${esc(r.name)}</b></div>`).join('')
+        || '<p class="empty">Hozircha fikrlar yo‘q. Birinchi bo‘lib yozing.</p>';
+
+      fillMasters();
+      showMine();
+    }
+
+    function fillMasters() {
+      const s = service(), old = $('master').value;
+      $('master').innerHTML = '<option value="">' + (s ? 'Ustani tanlang' : 'Avval xizmatni tanlang') + '</option>' + db.masters
+        .filter(m => s && m.cats.includes(s.cat))
+        .map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('');
+      $('master').value = old;
+      fillTimes();
+    }
+
+    function fillTimes() {
+      const s = service(), m = $('master').value, d = $('date').value, old = $('time').value;
+      const now = new Date(), free = [];
+
+      if (s && m && d) {
+        for (let t = 540; t + s.min <= 1200; t += 30) {
+          const busy = db.bookings.some(b => b.mid == m && b.date === d && b.status !== 'Bekor' &&
+            t < mins(b.time) + b.min && t + s.min > mins(b.time));
+          const past = d === today() && t <= now.getHours() * 60 + now.getMinutes();
+          if (!busy && !past) {
+            free.push(`${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`);
+          }
+        }
+      }
+
+      const label = !(s && m && d) ? 'Xizmat, usta va kun kerak'
+        : free.length ? 'Vaqtni tanlang' : 'Bu kunda bo‘sh vaqt yo‘q';
+      $('time').innerHTML = `<option value="">${label}</option>` + free.map(t => `<option>${t}</option>`).join('');
+      if (free.includes(old)) $('time').value = old;
+    }
+
+    function pick(id) {
+      $('service').value = id;
+      fillMasters();
+      $('bron').scrollIntoView();
+      $('master').focus({ preventScroll: true });
+    }
+
+    function showMine() {
+      const p = digits($('myPhone').value);
+      if (!p) return;
+      $('mine').innerHTML = db.bookings.filter(b => digits(b.phone) === p).map(b =>
+        `<div class="card"><h3>${esc(b.sname)}</h3><p>${b.date}, ${b.time}<br>Usta: ${esc(b.mname)}</p><b>${b.status}</b>
+        ${active(b) ? `<button class="small" onclick="setStatus(${b.id},'Bekor')">Bronni bekor qilish</button>` : ''}</div>`
+      ).join('') || '<p class="empty">Bu raqamda bron topilmadi.</p>';
+    }
+
+    $('filters').onclick = e => { if (e.target.dataset.c) { cat = e.target.dataset.c; render(); } };
+    $('service').onchange = fillMasters;
+    $('master').onchange = $('date').onchange = fillTimes;
+    $('date').min = today();
+
+    $('book').onsubmit = e => {
+      e.preventDefault();
+      const s = service(), m = db.masters.find(x => x.id == $('master').value);
+      db.bookings.push({
+        id: Date.now(), name: $('name').value, phone: $('phone').value,
+        mid: m.id, mname: m.name, sname: s.name, price: s.price, min: s.min,
+        date: $('date').value, time: $('time').value, status: 'Yangi'
+      });
+      save();
+      e.target.reset();
+      render();
+      alert('Broningiz qabul qilindi!');
+    };
+
+    $('find').onsubmit = e => { e.preventDefault(); showMine(); };
+
+    $('review').onsubmit = e => {
+      e.preventDefault();
+      db.reviews.unshift({ name: $('rName').value, text: $('text').value, stars: Number($('stars').value) });
+      save();
+      e.target.reset();
+      render();
+    };
+
+    render();
+  </script>
+</body>
+
+</html>
